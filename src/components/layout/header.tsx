@@ -23,7 +23,14 @@ async function getMenuData(slug: string): Promise<MenuItem[]> {
         } else if (data && Object.keys(data).length === 0) {
             // Handle empty object response gracefully
             return [];
-        } else {
+        } else if (slug === 'types' && Array.isArray(data)) { // Special handling for 'types' if it's a plain array
+             return data.map((item: any) => ({
+                id: item.id,
+                name: item.name,
+                slug: item.slug
+            }));
+        }
+        else {
              console.error(`Error fetching ${slug}: Unexpected data format`, data);
             return [];
         }
