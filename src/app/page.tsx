@@ -73,9 +73,9 @@ export default async function Home({ searchParams }: { searchParams: { [key: str
         <div className="grid gap-6 mb-8 md:grid-cols-2">
             <InfoCard
                 icon={<Film />}
-                iconClassName="text-primary"
+                iconClassName="text-accent"
                 title="Movie&Series"
-                titleClassName="text-primary"
+                titleClassName="text-accent"
                 heading="Huge movie library"
                 description="Continuous updates from new blockbusters to classic series"
                 className="relative overflow-hidden"
@@ -88,11 +88,11 @@ export default async function Home({ searchParams }: { searchParams: { [key: str
                         <rect x="23" y="12" width="18" height="42" rx="2" fill="currentColor" fillOpacity="0.5"/>
                         <rect x="25" y="14" width="14" height="6" rx="1" fill="hsl(var(--background))"/>
                         <rect x="25" y="22" width="14" height="2" rx="1" fill="hsl(var(--background))"/>
-                         <rect x="25" y="26" width="8" height="2" rx="1" fill="hsl(var(--accent))"/>
+                         <rect x="25" y="26" width="8" height="2" rx="1" fill="hsl(var(--primary))"/>
                         <rect x="58" y="32" width="18" height="42" rx="2" fill="currentColor" fillOpacity="0.5"/>
                         <rect x="60" y="34" width="14" height="6" rx="1" fill="hsl(var(--background))"/>
                         <rect x="60" y="42" width="14" height="2" rx="1" fill="hsl(var(--background))"/>
-                         <rect x="60" y="46" width="8" height="2" rx="1" fill="hsl(var(--accent))"/>
+                         <rect x="60" y="46" width="8" height="2" rx="1" fill="hsl(var(--primary))"/>
                         <rect x="83" y="58" width="18" height="42" rx="2" fill="currentColor" fillOpacity="0.5"/>
                         <rect x="85" y="60" width="14" height="6" rx="1" fill="hsl(var(--background))"/>
                         <rect x="85" y="68" width="14" height="2" rx="1" fill="hsl(var(--background))"/>
