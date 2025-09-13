@@ -8,6 +8,7 @@ export type Movie = {
   dataAiHint: string;
   status?: string;
   imdbId?: string;
+  tvId?: string;
   format?: string;
   nation?: string;
   year?: number;

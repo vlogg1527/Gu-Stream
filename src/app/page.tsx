@@ -31,7 +31,8 @@ async function getLatestMovies() {
       genres: movie.category ? [movie.category] : [],
       dataAiHint: 'movie poster',
       status: movie.seriesStatus ?? movie.qualityInfo,
-      imdbId: movie.id ? `ID ${movie.id}`: 'N/A',
+      imdbId: movie.tmdbId ?? movie.imdbId, // Use tmdbId or imdbId from API
+      tvId: movie.id ? `tv-${movie.id}` : null,
       format: movie.contentType,
       nation: movie.country?.name,
       year: movie.year,

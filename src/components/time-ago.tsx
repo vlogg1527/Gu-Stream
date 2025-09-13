@@ -1,24 +1,26 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { formatDistanceToNow } from 'date-fns';
+import { format } from 'date-fns';
 
 type TimeAgoProps = {
   dateString: string;
 };
 
 export function TimeAgo({ dateString }: TimeAgoProps) {
-  const [timeAgo, setTimeAgo] = useState('');
+  const [formattedDate, setFormattedDate] = useState('');
 
   useEffect(() => {
     if (dateString) {
-      setTimeAgo(formatDistanceToNow(new Date(dateString), { addSuffix: true }));
+      // Format to YYYY-MM-DDTHH:mm:ss.sssZ
+      const date = new Date(dateString);
+      setFormattedDate(format(date, "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'"));
     }
   }, [dateString]);
 
-  if (!timeAgo) {
+  if (!formattedDate) {
     return null; // Or a loading skeleton
   }
 
-  return <span>{timeAgo}</span>;
+  return <span>{formattedDate}</span>;
 }
