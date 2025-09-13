@@ -13,10 +13,8 @@ async function getLatestMovies() {
     }
     const data = await res.json();
     
-    // The API can return an array, an object with a 'movies' property, or an empty object.
     const moviesData = Array.isArray(data) ? data : data?.movies;
 
-    // If moviesData is not a valid array, return an empty array to prevent errors.
     if (!Array.isArray(moviesData)) {
       return [];
     }
@@ -34,7 +32,7 @@ async function getLatestMovies() {
       format: movie.type,
       nation: movie.country?.name,
       year: movie.year,
-      modified: movie.modified?.time,
+      modified: movie.modified,
     }));
 
     return movies as Movie[];
