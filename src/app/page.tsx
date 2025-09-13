@@ -13,13 +13,14 @@ async function getLatestMovies() {
     }
     const data = await res.json();
     
-    // API returns an object with a 'movies' property which is an array
-    if (!data || !Array.isArray(data.movies)) {
+    const moviesData = Array.isArray(data) ? data : data?.movies;
+
+    if (!Array.isArray(moviesData)) {
       console.error("API response is not in the expected format or movies is not an array:", data);
       return [];
     }
     
-    const movies = data.movies.map((movie: any) => ({
+    const movies = moviesData.map((movie: any) => ({
       id: movie.slug,
       title: movie.name,
       subtitle: movie.origin_name,
