@@ -16,8 +16,15 @@ import React from "react";
 import { TimeAgo } from "@/components/time-ago";
 import { Button } from "../ui/button";
 
+export type PaginationInfo = {
+  currentPage: number;
+  totalPages: number;
+  totalItems: number;
+};
+
 type MovieTableProps = {
   movies: Movie[];
+  pagination: PaginationInfo;
 };
 
 const NationFlag: React.FC<{ nation: string }> = ({ nation }) => {
@@ -44,7 +51,7 @@ const NationFlag: React.FC<{ nation: string }> = ({ nation }) => {
 };
 
 
-export function MovieTable({ movies }: MovieTableProps) {
+export function MovieTable({ movies, pagination }: MovieTableProps) {
   return (
     <div className="bg-card rounded-lg border">
       <div className="p-4 border-b">
@@ -125,7 +132,9 @@ export function MovieTable({ movies }: MovieTableProps) {
         </TableBody>
       </Table>
        <div className="p-4 border-t flex justify-between items-center text-sm">
-        <p className="text-muted-foreground">Trang 1 / 1282 | Tổng 30,751 kết quả</p>
+        <p className="text-muted-foreground">
+          Trang {pagination.currentPage} / {pagination.totalPages} | Tổng {pagination.totalItems.toLocaleString()} kết quả
+        </p>
         <div className="flex items-center gap-1">
           <Button variant="outline" size="icon" className="h-8 w-8">
             <ChevronsLeft className="h-4 w-4" />

@@ -1,15 +1,21 @@
 import Header from "@/components/layout/header";
-import { MovieTable } from "@/components/movie/movie-table";
+import { MovieTable, type PaginationInfo } from "@/components/movie/movie-table";
 import type { Movie } from "@/lib/data";
 
-async function getLatestMovies() {
+async function getLatestMovies(): Promise<{ movies: Movie[], pagination: PaginationInfo }> {
+  const defaultPagination: PaginationInfo = {
+    currentPage: 1,
+    totalPages: 1,
+    totalItems: 0,
+  };
+
   try {
     const res = await fetch('https://cf.minzutv.com/api/latest_update', {
       next: { revalidate: 3600 } // Revalidate every hour
     });
     if (!res.ok) {
       console.error("Failed to fetch movies:", res.statusText);
-      return [];
+      return { movies: [], pagination: defaultPagination };
     }
     const data = await res.json();
     
@@ -19,7 +25,7 @@ async function getLatestMovies() {
       if (data && Object.keys(data).length > 0) {
         console.error("API response is not in the expected format or items is not an array:", data);
       }
-      return [];
+      return { movies: [], pagination: defaultPagination };
     }
     
     const movies = moviesData.map((movie: any) => ({
@@ -39,21 +45,27 @@ async function getLatestMovies() {
       modified: movie.updated_at,
     }));
 
-    return movies as Movie[];
+    const pagination: PaginationInfo = {
+      currentPage: data.pagination?.currentPage ?? 1,
+      totalPages: data.pagination?.totalPages ?? 1,
+      totalItems: data.pagination?.totalItems ?? movies.length,
+    };
+
+    return { movies: movies as Movie[], pagination };
   } catch (error) {
     console.error("Error fetching latest movies:", error);
-    return [];
+    return { movies: [], pagination: defaultPagination };
   }
 }
 
 export default async function Home() {
-  const movies = await getLatestMovies();
+  const { movies, pagination } = await getLatestMovies();
 
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
       <main className="flex-1 container mx-auto px-4 py-8">
-        <MovieTable movies={movies} />
+        <MovieTable movies={movies} pagination={pagination} />
       </main>
     </div>
   );
