@@ -72,9 +72,9 @@ export function MovieTable({ movies, pagination }: MovieTableProps) {
                   </div>
                 </div>
               </TableCell>
-              <TableCell>{movie.year}</TableCell>
-              <TableCell>{movie.audioType}</TableCell>
-              <TableCell>{movie.seriesInfo}</TableCell>
+              <TableCell>{movie.year ?? 'N/A'}</TableCell>
+              <TableCell>{movie.audioType || 'N/A'}</TableCell>
+              <TableCell>{movie.seriesInfo || 'N/A'}</TableCell>
               <TableCell>
                 {movie.format === 'series' ? 'ซีรีย์' : movie.format === 'movie' ? 'หนัง' : movie.format}
               </TableCell>
