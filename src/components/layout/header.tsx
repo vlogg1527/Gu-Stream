@@ -3,8 +3,24 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ChevronDown } from "lucide-react";
+import { NavMenu, type MenuItem } from "./nav-menu";
+
+async function getMenuData(slug: string): Promise<MenuItem[]> {
+    try {
+        const res = await fetch(`https://cf.minzutv.com/api/menus/${slug}`);
+        if (!res.ok) return [];
+        const data = await res.json();
+        return data.items as MenuItem[];
+    } catch (error) {
+        console.error(`Failed to fetch menu data for ${slug}:`, error);
+        return [];
+    }
+}
 
 export default async function Header() {
+  const categoryItems = await getMenuData('category');
+  const movieItems = await getMenuData('movie');
+  const seriesItems = await getMenuData('series');
 
   return (
     <header className="border-b border-border">
@@ -17,15 +33,9 @@ export default async function Header() {
             </h1>
           </div>
           <nav className="hidden md:flex items-center gap-1 text-sm">
-             <Button variant="ghost" className="text-neutral-300 hover:text-white">
-              หมวดหมู่ <ChevronDown className="w-4 h-4 ml-1" />
-            </Button>
-             <Button variant="ghost" className="text-neutral-300 hover:text-white">
-              หนัง <ChevronDown className="w-4 h-4 ml-1" />
-            </Button>
-             <Button variant="ghost" className="text-neutral-300 hover:text-white">
-              ซีรี่ส์ <ChevronDown className="w-4 h-4 ml-1" />
-            </Button>
+             <NavMenu title="หมวดหมู่" items={categoryItems} />
+             <NavMenu title="หนัง" items={movieItems} />
+             <NavMenu title="ซีรี่ส์" items={seriesItems} />
           </nav>
         </div>
         <div className="flex items-center gap-3">

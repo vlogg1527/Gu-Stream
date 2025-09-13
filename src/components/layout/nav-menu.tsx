@@ -22,7 +22,7 @@ export function NavMenu({ title, items }: NavMenuProps) {
     if (!items || items.length === 0) {
         return (
              <Button variant="ghost" className="text-neutral-300 hover:text-white">
-              {title} <ChevronDown className="w-4 h-4 ml-1" />
+              {title}
             </Button>
         );
     }
