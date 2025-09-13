@@ -14,15 +14,26 @@ async function getMenuData(slug: string): Promise<MenuItem[]> {
             return [];
         }
         const data = await res.json();
+        
+        let items: any[] = [];
+        if (Array.isArray(data)) {
+            items = data;
+        } else if (data && Array.isArray(data.items)) {
+            items = data.items;
+        } else {
+             console.error(`Error fetching ${slug}: Unexpected data format`, data);
+            return [];
+        }
+
         if (slug === 'types') {
-             return data.map((item: any) => ({
+             return items.map((item: any) => ({
                 id: item.id,
                 name: item.name,
                 slug: item.slug
             }));
         }
 
-        return data.map((item: any) => ({
+        return items.map((item: any) => ({
             id: item._id,
             name: item.name,
             slug: item.slug
