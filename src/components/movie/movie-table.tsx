@@ -27,43 +27,6 @@ type MovieTableProps = {
   pagination: PaginationInfo;
 };
 
-const NationFlag: React.FC<{ nation: string }> = ({ nation }) => {
-    const getNationFlag = (nation: string) => {
-    switch (nation) {
-      case 'ญี่ปุ่น':
-        return '🇯🇵';
-      case 'เกาหลีใต้':
-        return '🇰🇷';
-       case 'จีน':
-        return '🇨🇳';
-      case 'ฮ่องกง':
-        return '🇭🇰';
-      case 'สหรัฐอเมริกา':
-        return '🇺🇸';
-       case 'ฟิลิปปินส์':
-        return '🇵🇭';
-      // Fallback for original vietnamese names
-      case 'Nhật Bản':
-        return '🇯🇵';
-      case 'Hàn Quốc':
-        return '🇰🇷';
-       case 'Trung Quốc':
-        return '🇨🇳';
-      case 'Hồng Kông':
-        return '🇭🇰';
-      case 'Mỹ':
-        return '🇺🇸';
-       case 'Philippines':
-        return '🇵🇭';
-      default:
-        return '🌏';
-    }
-  };
-
-  return <span>{getNationFlag(nation)}</span>;
-};
-
-
 export function MovieTable({ movies, pagination }: MovieTableProps) {
   return (
     <div className="bg-card rounded-lg border">
@@ -75,6 +38,8 @@ export function MovieTable({ movies, pagination }: MovieTableProps) {
           <TableRow>
             <TableHead className="w-[400px]">ข้อมูล</TableHead>
             <TableHead>ปี</TableHead>
+            <TableHead>เสียง</TableHead>
+            <TableHead>ตอน</TableHead>
             <TableHead>รูปแบบ</TableHead>
             <TableHead>อัพเดท</TableHead>
           </TableRow>
@@ -108,6 +73,8 @@ export function MovieTable({ movies, pagination }: MovieTableProps) {
                 </div>
               </TableCell>
               <TableCell>{movie.year}</TableCell>
+              <TableCell>{movie.audioType}</TableCell>
+              <TableCell>{movie.seriesInfo}</TableCell>
               <TableCell>{movie.format}</TableCell>
               <TableCell className="text-xs text-muted-foreground">
                 <div className="flex items-center gap-1">

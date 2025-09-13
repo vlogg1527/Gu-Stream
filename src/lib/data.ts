@@ -13,6 +13,8 @@ export type Movie = {
   nation?: string;
   year?: number;
   modified?: string;
+  audioType?: string;
+  seriesInfo?: string;
 };
 
 export const movies: Movie[] = [];

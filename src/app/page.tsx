@@ -41,6 +41,8 @@ async function getLatestMovies(page: number = 1): Promise<{ movies: Movie[], pag
       nation: movie.country?.name,
       year: movie.year,
       modified: movie.updated_at,
+      audioType: movie.audioType,
+      seriesInfo: movie.seriesInfo,
     }));
 
     const pagination: PaginationInfo = {
