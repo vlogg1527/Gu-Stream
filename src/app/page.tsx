@@ -13,26 +13,29 @@ async function getLatestMovies() {
     }
     const data = await res.json();
     
-    const moviesData = Array.isArray(data) ? data : data?.movies;
+    const moviesData = data?.items;
 
     if (!Array.isArray(moviesData)) {
+      if (data && Object.keys(data).length > 0) {
+        console.error("API response is not in the expected format or items is not an array:", data);
+      }
       return [];
     }
     
     const movies = moviesData.map((movie: any) => ({
       id: movie.slug,
-      title: movie.name,
+      title: movie.title,
       subtitle: movie.origin_name,
-      posterUrl: movie.poster_url,
-      rating: movie.tmdb?.vote_average ?? 0,
-      genres: movie.category?.map((c: any) => c.name) ?? [],
+      posterUrl: movie.posterUrl,
+      rating: movie.rating ?? 0,
+      genres: movie.category ? [movie.category] : [],
       dataAiHint: 'movie poster',
-      status: movie.episode_current,
-      imdbId: movie.tmdb?.id ? `tmdb-${movie.tmdb.id}` : (movie.imdb?.id || 'N/A'),
-      format: movie.type,
+      status: movie.seriesStatus ?? movie.qualityInfo,
+      imdbId: movie.id ? `ID ${movie.id}`: 'N/A',
+      format: movie.contentType,
       nation: movie.country?.name,
       year: movie.year,
-      modified: movie.modified,
+      modified: movie.updated_at,
     }));
 
     return movies as Movie[];
