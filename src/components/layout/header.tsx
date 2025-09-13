@@ -20,6 +20,9 @@ async function getMenuData(slug: string): Promise<MenuItem[]> {
             items = data;
         } else if (data && Array.isArray(data.items)) {
             items = data.items;
+        } else if (data && Object.keys(data).length === 0) {
+            // Handle empty object response gracefully
+            return [];
         } else {
              console.error(`Error fetching ${slug}: Unexpected data format`, data);
             return [];
