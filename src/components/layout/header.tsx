@@ -59,7 +59,6 @@ async function getMenuData(slug: string): Promise<MenuItem[]> {
 
 export default async function Header() {
   const categories = await getMenuData("categories");
-  const countries = await getMenuData("countries");
   const types = await getMenuData("types");
   
   const singleMovies = types.filter(t => t.slug.includes('phim-le'));
@@ -77,7 +76,6 @@ export default async function Header() {
           </div>
           <nav className="hidden md:flex items-center gap-1 text-sm">
             <NavMenu title="Danh mục" items={categories} />
-            <NavMenu title="Quốc gia" items={countries} />
             <NavMenu title="Phim lẻ" items={singleMovies} />
             <NavMenu title="Phim bộ" items={seriesMovies} />
           </nav>
