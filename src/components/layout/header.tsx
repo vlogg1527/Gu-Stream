@@ -21,16 +21,19 @@ async function getMenuData(slug: string): Promise<MenuItem[]> {
         if (Array.isArray(data)) {
             items = data;
         } else if (data && typeof data === 'object' && !Array.isArray(data)) {
+            // If data is an object, check for an 'items' property which should be an array
             if (Array.isArray(data.items)) {
                 items = data.items;
             } else if (Object.keys(data).length === 0) {
-                return []; // Gracefully handle empty object {}
-            } else {
-                console.error(`Error fetching ${slug}: Unexpected object format`, data);
-                return [];
+                 // It's an empty object `{}`, which is a valid but empty response.
+                 return [];
             }
-        } else {
-            console.error(`Error fetching ${slug}: Data is not an array or a recognized object`, data);
+            // In other cases where it's an object but not in the expected format, we'll fall through and return an empty array.
+        }
+        
+        // Final check to ensure items is an array before mapping
+        if (!Array.isArray(items)) {
+            console.error(`Error fetching ${slug}: Processed data is not an array.`, data);
             return [];
         }
 
