@@ -56,7 +56,6 @@ export function MovieTable({ movies, pagination }: MovieTableProps) {
                     height={60}
                     className="rounded-md object-cover"
                     data-ai-hint={movie.dataAiHint}
-                    unoptimized
                   />
                   <div>
                     <p className="font-medium">{movie.title}</p>
