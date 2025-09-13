@@ -74,7 +74,7 @@ export function MovieTable({ movies }: MovieTableProps) {
               <TableCell>
                  {movie.imdbId && movie.imdbId !== 'N/A' ? (
                     <Badge variant="outline" className="border-blue-400/50 text-blue-300">
-                        {movie.imdbId.startsWith('tmdb-') ? movie.imdbId.replace('tmdb-', 'tmdb ') : movie.imdbId}
+                        {movie.imdbId.startsWith('tmdb-') ? movie.imdbId.replace('tmdb-', 'TMDb ') : movie.imdbId}
                     </Badge>
                  ) : null }
               </TableCell>
