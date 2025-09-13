@@ -2,10 +2,8 @@ import { Film, Clapperboard, Send, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { NavMenu } from "./nav-menu";
-import type { MenuItem } from "./nav-menu";
+import { NavMenu, type MenuItem } from "./nav-menu";
 import { ChevronDown } from "lucide-react";
-
 
 export default function Header() {
   return (

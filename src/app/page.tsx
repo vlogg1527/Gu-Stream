@@ -2,7 +2,7 @@ import Header from "@/components/layout/header";
 import { MovieTable, type PaginationInfo } from "@/components/movie/movie-table";
 import type { Movie } from "@/lib/data";
 
-async function getLatestMovies(): Promise<{ movies: Movie[], pagination: PaginationInfo }> {
+async function getLatestMovies(page: number = 1): Promise<{ movies: Movie[], pagination: PaginationInfo }> {
   const defaultPagination: PaginationInfo = {
     currentPage: 1,
     totalPages: 1,
@@ -10,7 +10,7 @@ async function getLatestMovies(): Promise<{ movies: Movie[], pagination: Paginat
   };
 
   try {
-    const res = await fetch('https://cf.minzutv.com/api/latest_update', {
+    const res = await fetch(`https://cf.minzutv.com/api/latest_update?page=${page}`, {
       next: { revalidate: 3600 } // Revalidate every hour
     });
     if (!res.ok) {
@@ -35,7 +35,7 @@ async function getLatestMovies(): Promise<{ movies: Movie[], pagination: Paginat
       genres: movie.category ? [movie.category] : [],
       dataAiHint: 'movie poster',
       status: movie.seriesStatus ?? movie.qualityInfo,
-      imdbId: movie.tmdbId ?? movie.imdbId, // Use tmdbId or imdbId from API
+      imdbId: movie.tmdbId ?? movie.imdbId,
       tvId: movie.id ? `${movie.id}` : null,
       format: movie.contentType,
       nation: movie.country?.name,
@@ -56,8 +56,9 @@ async function getLatestMovies(): Promise<{ movies: Movie[], pagination: Paginat
   }
 }
 
-export default async function Home() {
-  const { movies, pagination } = await getLatestMovies();
+export default async function Home({ searchParams }: { searchParams: { [key: string]: string | string[] | undefined } }) {
+  const page = typeof searchParams.page === 'string' ? Number(searchParams.page) : 1;
+  const { movies, pagination } = await getLatestMovies(page);
 
   return (
     <div className="flex flex-col min-h-screen">

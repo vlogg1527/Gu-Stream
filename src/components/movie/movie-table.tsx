@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Star, Calendar, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from "lucide-react";
+import { Star, Calendar } from "lucide-react";
 import type { Movie } from "@/lib/data";
 import {
   Table,
@@ -14,7 +14,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import React from "react";
 import { TimeAgo } from "@/components/time-ago";
-import { Button } from "../ui/button";
+import { PaginationControls } from "./pagination-controls";
 
 export type PaginationInfo = {
   currentPage: number;
@@ -135,23 +135,10 @@ export function MovieTable({ movies, pagination }: MovieTableProps) {
         <p className="text-muted-foreground">
           Trang {pagination.currentPage} / {pagination.totalPages} | Tổng {pagination.totalItems.toLocaleString()} kết quả
         </p>
-        <div className="flex items-center gap-1">
-          <Button variant="outline" size="icon" className="h-8 w-8">
-            <ChevronsLeft className="h-4 w-4" />
-          </Button>
-          <Button variant="outline" size="icon" className="h-8 w-8">
-            <ChevronLeft className="h-4 w-4" />
-          </Button>
-          <Button variant="outline" className="h-8 w-8 px-3">1</Button>
-          <Button variant="ghost" className="h-8 w-8 px-3">2</Button>
-          <Button variant="ghost" className="h-8 w-8 px-3">3</Button>
-          <Button variant="outline" size="icon" className="h-8 w-8">
-            <ChevronRight className="h-4 w-4" />
-          </Button>
-           <Button variant="outline" size="icon" className="h-8 w-8">
-            <ChevronsRight className="h-4 w-4" />
-          </Button>
-        </div>
+        <PaginationControls 
+            currentPage={pagination.currentPage} 
+            totalPages={pagination.totalPages} 
+        />
       </div>
     </div>
   );
