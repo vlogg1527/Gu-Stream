@@ -1,17 +1,52 @@
-import { Film } from "lucide-react";
-import { RecommendationDialog } from "../movie/recommendation-dialog";
+import { Film, Clapperboard, Send, Search, Star, ChevronDown, CircleUser } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 export default function Header() {
   return (
-    <header className="border-b border-white/10">
-      <div className="container mx-auto px-4 py-4 flex justify-between items-center">
-        <div className="flex items-center gap-3">
-          <Film className="w-8 h-8 text-primary" />
-          <h1 className="text-2xl font-bold font-headline text-primary-foreground tracking-tight">
-            Movie Glimpse
-          </h1>
+    <header className="border-b border-border">
+      <div className="container mx-auto px-4 py-3 flex justify-between items-center">
+        <div className="flex items-center gap-6">
+          <div className="flex items-center gap-2">
+            <Clapperboard className="w-8 h-8 text-primary" />
+            <h1 className="text-2xl font-bold text-white">
+              Phim<span className="text-primary">.Live</span>
+            </h1>
+          </div>
+          <nav className="hidden md:flex items-center gap-4 text-sm">
+            <Button variant="ghost" className="text-neutral-300 hover:text-white">
+              Category <ChevronDown className="w-4 h-4 ml-1" />
+            </Button>
+            <Button variant="ghost" className="text-neutral-300 hover:text-white">
+              Nation <ChevronDown className="w-4 h-4 ml-1" />
+            </Button>
+            <Button variant="ghost" className="text-neutral-300 hover:text-white">
+              List <ChevronDown className="w-4 h-4 ml-1" />
+            </Button>
+            <Button variant="ghost" className="text-red-400 hover:text-red-300">
+              <Star className="w-4 h-4 mr-1 fill-current" /> Subteam
+            </Button>
+          </nav>
         </div>
-        <RecommendationDialog />
+        <div className="flex items-center gap-3">
+            <div className="relative hidden sm:block">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input placeholder="Search..." className="bg-card border-border w-48 pl-9 h-9" />
+                 <div className="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-muted-foreground border border-border rounded-sm px-1.5 py-0.5">⌘K</div>
+            </div>
+          <Button variant="ghost" size="icon" className="text-neutral-300 hover:text-white">
+            <Send className="w-5 h-5" />
+          </Button>
+          <Button>
+            <Film className="w-4 h-4 mr-2" />
+            Movie Request
+          </Button>
+           <Avatar className="h-8 w-8">
+                <AvatarImage src="https://i.pravatar.cc/150?u=a042581f4e29026704d" />
+                <AvatarFallback>U</AvatarFallback>
+            </Avatar>
+        </div>
       </div>
     </header>
   );

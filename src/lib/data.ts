@@ -1,68 +1,96 @@
 export type Movie = {
   id: string;
   title: string;
+  subtitle?: string;
   posterUrl: string;
   rating: number;
   genres: string[];
   dataAiHint: string;
+  status?: string;
+  imdbId?: string;
+  format?: string;
+  nation?: string;
 };
 
 export const movies: Movie[] = [
-  {
+    {
     id: "1",
-    title: "Cosmic Odyssey",
-    posterUrl: "https://picsum.photos/seed/movie-1/500/750",
-    rating: 8.5,
-    genres: ["Sci-Fi", "Adventure"],
-    dataAiHint: "sci-fi movie",
+    title: "Shine",
+    subtitle: "Shine",
+    posterUrl: "https://picsum.photos/seed/shine-movie/500/750",
+    rating: 10.0,
+    genres: ["Drama"],
+    dataAiHint: "drama movie",
+    format: "Phim Bộ",
+    nation: "🇹🇭",
   },
   {
     id: "2",
-    title: "The Last Stand",
-    posterUrl: "https://picsum.photos/seed/movie-3/500/750",
-    rating: 7.9,
-    genres: ["Action", "Thriller"],
-    dataAiHint: "action movie",
+    title: "Quái Vật Số 8 (Phần 2)",
+    subtitle: "Kaiju No. 8 (Season 2)",
+    posterUrl: "https://picsum.photos/seed/kaiju-no-8/500/750",
+    rating: 8.5,
+    genres: ["Action", "Sci-Fi"],
+    dataAiHint: "anime monster",
+    format: "Hoạt Hình",
+    nation: "🇯🇵",
   },
   {
     id: "3",
-    title: "Echoes of Yesterday",
-    posterUrl: "https://picsum.photos/seed/movie-2/500/750",
-    rating: 9.1,
-    genres: ["Drama", "Romance"],
-    dataAiHint: "drama movie",
+    title: "Sự Xuất Hiện Của Bias",
+    subtitle: "My Bias is Showing!",
+    posterUrl: "https://picsum.photos/seed/my-bias/500/750",
+    rating: 8.0,
+    genres: ["Romance", "Comedy"],
+    dataAiHint: "korean drama",
+    status: "Trailer",
+    format: "Phim Bộ",
+    nation: "🇰🇷",
   },
   {
     id: "4",
-    title: "Midnight Heist",
-    posterUrl: "https://picsum.photos/seed/movie-5/500/750",
-    rating: 8.2,
-    genres: ["Thriller", "Crime"],
-    dataAiHint: "thriller movie",
+    title: "Bà Hoàng Cự Tháp",
+    subtitle: "The Queen of Castle",
+    posterUrl: "https://picsum.photos/seed/queen-castle/500/750",
+    rating: 7.0,
+    genres: ["Drama", "Fantasy"],
+    dataAiHint: "fantasy queen",
+    format: "Phim Bộ",
+    nation: "🇨🇳",
   },
   {
     id: "5",
-    title: "Galaxy Runners",
-    posterUrl: "https://picsum.photos/seed/movie-6/500/750",
-    rating: 7.5,
-    genres: ["Sci-Fi", "Action"],
-    dataAiHint: "space movie",
+    title: "Chuyện Chưa Kể Về Kẻ Bất Tử",
+    subtitle: "Revamp: The Undead Story",
+    posterUrl: "https://picsum.photos/seed/undead-story/500/750",
+    rating: 8.0,
+    genres: ["Action", "Thriller"],
+    dataAiHint: "action thriller",
+    format: "Phim Bộ",
+    nation: "🇹🇭",
   },
   {
     id: "6",
-    title: "The Jester's Folly",
-    posterUrl: "https://picsum.photos/seed/movie-4/500/750",
-    rating: 8.8,
-    genres: ["Comedy"],
-    dataAiHint: "comedy movie",
+    title: "Bọ Ngựa",
+    subtitle: "Queen Mantis",
+    posterUrl: "https://picsum.photos/seed/queen-mantis/500/750",
+    rating: 0.0,
+    genres: ["Thriller", "Crime"],
+    dataAiHint: "crime thriller",
+    format: "Phim Bộ",
+    nation: "🇰🇷",
   },
   {
     id: "7",
-    title: "Shadows of the Past",
-    posterUrl: "https://picsum.photos/seed/movie-7/500/750",
-    rating: 8.4,
-    genres: ["Drama", "Mystery"],
-    dataAiHint: "detective noir",
+    title: "Thiếu Niên Dũng Cảm",
+    subtitle: "The Dauntless Youths",
+    posterUrl: "https://picsum.photos/seed/dauntless-youths/500/750",
+    rating: 0.0,
+    genres: ["Action", "Adventure"],
+    dataAiHint: "adventure action",
+    imdbId: "N/A",
+    format: "Phim Bộ",
+    nation: "🇨🇳",
   },
   {
     id: "8",
@@ -71,6 +99,7 @@ export const movies: Movie[] = [
     rating: 7.8,
     genres: ["Fantasy", "Action"],
     dataAiHint: "fantasy epic",
+    format: "Phim Bộ"
   },
   {
     id: "9",
@@ -79,6 +108,7 @@ export const movies: Movie[] = [
     rating: 8.9,
     genres: ["Sci-Fi", "Cyberpunk"],
     dataAiHint: "cyberpunk city",
+    format: "Phim Bộ"
   },
   {
     id: "10",
@@ -87,6 +117,7 @@ export const movies: Movie[] = [
     rating: 9.0,
     genres: ["Romance", "Drama"],
     dataAiHint: "romance movie",
+    format: "Phim Bộ"
   },
   {
     id: "11",
@@ -95,6 +126,7 @@ export const movies: Movie[] = [
     rating: 7.2,
     genres: ["Western"],
     dataAiHint: "western movie",
+    format: "Phim Bộ"
   },
   {
     id: "12",
@@ -103,6 +135,7 @@ export const movies: Movie[] = [
     rating: 7.6,
     genres: ["Adventure", "Action"],
     dataAiHint: "adventure movie",
+    format: "Phim Bộ"
   },
 ];
 
