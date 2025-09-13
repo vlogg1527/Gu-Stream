@@ -71,7 +71,7 @@ async function LatestMovies({ currentPage }: { currentPage: number }) {
 
 export default async function Home({ searchParams }: { searchParams: { [key: string]: string | string[] | undefined } }) {
   const page = typeof searchParams.page === 'string' ? Number(searchParams.page) : 1;
-  const { pagination } = await getLatestMovies(1); // Fetch for total items initially for the info card
+  const { pagination } = await getLatestMovies(page); // Fetch pagination for the current page
 
   return (
     <div className="flex flex-col min-h-screen">
