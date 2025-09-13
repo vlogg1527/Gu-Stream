@@ -75,7 +75,9 @@ export function MovieTable({ movies, pagination }: MovieTableProps) {
               <TableCell>{movie.year}</TableCell>
               <TableCell>{movie.audioType}</TableCell>
               <TableCell>{movie.seriesInfo}</TableCell>
-              <TableCell>{movie.format}</TableCell>
+              <TableCell>
+                {movie.format === 'series' ? 'ซีรีย์' : movie.format === 'movie' ? 'หนัง' : movie.format}
+              </TableCell>
               <TableCell className="text-xs text-muted-foreground">
                 <div className="flex items-center gap-1">
                     <Calendar className="w-3 h-3"/>
