@@ -74,7 +74,7 @@ export default async function Home({ searchParams }: { searchParams: { [key: str
             <InfoCard
                 icon={<Film />}
                 iconClassName="text-primary"
-                title="OPHIM"
+                title="Movie&Series"
                 titleClassName="text-primary"
                 heading="Huge movie library"
                 description="Continuous updates from new blockbusters to classic series"
