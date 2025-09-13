@@ -30,6 +30,19 @@ type MovieTableProps = {
 const NationFlag: React.FC<{ nation: string }> = ({ nation }) => {
     const getNationFlag = (nation: string) => {
     switch (nation) {
+      case 'ญี่ปุ่น':
+        return '🇯🇵';
+      case 'เกาหลีใต้':
+        return '🇰🇷';
+       case 'จีน':
+        return '🇨🇳';
+      case 'ฮ่องกง':
+        return '🇭🇰';
+      case 'สหรัฐอเมริกา':
+        return '🇺🇸';
+       case 'ฟิลิปปินส์':
+        return '🇵🇭';
+      // Fallback for original vietnamese names
       case 'Nhật Bản':
         return '🇯🇵';
       case 'Hàn Quốc':
@@ -55,18 +68,18 @@ export function MovieTable({ movies, pagination }: MovieTableProps) {
   return (
     <div className="bg-card rounded-lg border">
       <div className="p-4 border-b">
-        <h3 className="text-lg font-semibold">Cập nhật mới nhất</h3>
+        <h3 className="text-lg font-semibold">อัพเดทล่าสุด</h3>
       </div>
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="w-[300px]">Thông tin</TableHead>
-            <TableHead>Năm</TableHead>
-            <TableHead>Trạng thái</TableHead>
+            <TableHead className="w-[300px]">ข้อมูล</TableHead>
+            <TableHead>ปี</TableHead>
+            <TableHead>สถานะ</TableHead>
             <TableHead>ID</TableHead>
-            <TableHead>Định dạng</TableHead>
-            <TableHead>Quốc gia</TableHead>
-            <TableHead>Cập nhật</TableHead>
+            <TableHead>รูปแบบ</TableHead>
+            <TableHead>ประเทศ</TableHead>
+            <TableHead>อัพเดท</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -111,7 +124,7 @@ export function MovieTable({ movies, pagination }: MovieTableProps) {
                         </Badge>
                     )}
                     {movie.imdbId && (
-                        <Badge variant="outline" className="border-yellow-400/50 text-yellow-300">
+                        <Badge variant="outline" className="border-yellow-400/so text-yellow-300">
                            {movie.imdbId.startsWith('tt') ? 'IMDb' : 'TMDb'} {movie.imdbId.replace('tt','')}
                         </Badge>
                     )}
@@ -133,7 +146,7 @@ export function MovieTable({ movies, pagination }: MovieTableProps) {
       </Table>
        <div className="p-4 border-t flex justify-between items-center text-sm">
         <p className="text-muted-foreground">
-          Trang {pagination.currentPage} / {pagination.totalPages} | Tổng {pagination.totalItems.toLocaleString()} kết quả
+          หน้า {pagination.currentPage} / {pagination.totalPages} | ทั้งหมด {pagination.totalItems.toLocaleString()} รายการ
         </p>
         <PaginationControls 
             currentPage={pagination.currentPage} 
