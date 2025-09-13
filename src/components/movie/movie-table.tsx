@@ -73,12 +73,9 @@ export function MovieTable({ movies, pagination }: MovieTableProps) {
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="w-[300px]">ข้อมูล</TableHead>
+            <TableHead className="w-[400px]">ข้อมูล</TableHead>
             <TableHead>ปี</TableHead>
-            <TableHead>สถานะ</TableHead>
-            <TableHead>ID</TableHead>
             <TableHead>รูปแบบ</TableHead>
-            <TableHead>ประเทศ</TableHead>
             <TableHead>อัพเดท</TableHead>
           </TableRow>
         </TableHeader>
@@ -111,29 +108,7 @@ export function MovieTable({ movies, pagination }: MovieTableProps) {
                 </div>
               </TableCell>
               <TableCell>{movie.year}</TableCell>
-              <TableCell>
-                 <Badge variant={movie.status === 'Trailer' ? 'outline' : 'secondary'} className={movie.status === 'Trailer' ? "border-yellow-400/50 text-yellow-300" : "bg-green-600/80 text-white hover:bg-green-600/90"}>
-                  {movie.status}
-                </Badge>
-              </TableCell>
-              <TableCell>
-                 <div className="flex flex-col gap-1">
-                    {movie.tvId && (
-                        <Badge variant="outline" className="border-blue-400/50 text-blue-300">
-                            {movie.tvId}
-                        </Badge>
-                    )}
-                    {movie.imdbId && (
-                        <Badge variant="outline" className="border-yellow-400/so text-yellow-300">
-                           {movie.imdbId.startsWith('tt') ? 'IMDb' : 'TMDb'} {movie.imdbId.replace('tt','')}
-                        </Badge>
-                    )}
-                 </div>
-              </TableCell>
               <TableCell>{movie.format}</TableCell>
-              <TableCell>
-                {movie.nation && <NationFlag nation={movie.nation} />}
-              </TableCell>
               <TableCell className="text-xs text-muted-foreground">
                 <div className="flex items-center gap-1">
                     <Calendar className="w-3 h-3"/>
