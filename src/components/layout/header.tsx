@@ -11,6 +11,7 @@ async function getMenuData(slug: string): Promise<MenuItem[]> {
             next: { revalidate: 3600 } // Revalidate every hour
         });
         if (!res.ok) {
+            console.error(`Error fetching ${slug}: HTTP status ${res.status}`);
             return [];
         }
         const data = await res.json();
@@ -19,12 +20,17 @@ async function getMenuData(slug: string): Promise<MenuItem[]> {
 
         if (Array.isArray(data)) {
             items = data;
-        } else if (data && typeof data === 'object' && Array.isArray(data.items)) {
-            items = data.items;
-        } else if (data && typeof data === 'object' && Object.keys(data).length === 0) {
-            return []; // Gracefully handle empty object
+        } else if (data && typeof data === 'object' && !Array.isArray(data)) {
+            if (Array.isArray(data.items)) {
+                items = data.items;
+            } else if (Object.keys(data).length === 0) {
+                return []; // Gracefully handle empty object {}
+            } else {
+                console.error(`Error fetching ${slug}: Unexpected object format`, data);
+                return [];
+            }
         } else {
-            console.error(`Error fetching ${slug}: Unexpected data format`, data);
+            console.error(`Error fetching ${slug}: Data is not an array or a recognized object`, data);
             return [];
         }
 
