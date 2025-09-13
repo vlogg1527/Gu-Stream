@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ChevronDown } from "lucide-react";
+import { NavMenu } from "./nav-menu";
+import type { MenuItem } from "./nav-menu";
 
 export default async function Header() {
 

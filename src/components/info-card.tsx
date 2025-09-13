@@ -10,7 +10,7 @@ type InfoCardProps = {
 
 export function InfoCard({ icon, title, heading, description, children }: InfoCardProps) {
   return (
-    <Card>
+    <Card className="bg-card/70 backdrop-blur-sm">
       <CardHeader className="flex flex-row items-center justify-between pb-2">
         <CardTitle className="text-sm font-medium flex items-center gap-2 text-muted-foreground">
           {icon} {title}
