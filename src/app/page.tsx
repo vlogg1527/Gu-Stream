@@ -18,8 +18,8 @@ async function getLatestMovies() {
     const moviesData = Array.isArray(data) ? data : data?.movies;
 
     if (!Array.isArray(moviesData)) {
-      // Log for debugging only if the response is not an empty object.
-      if (data && typeof data === 'object' && Object.keys(data).length > 0 && !data.movies) {
+      // Log for debugging only if the response is not an empty object and doesn't contain a 'movies' property.
+      if (data && typeof data === 'object' && Object.keys(data).length > 0 && !Object.prototype.hasOwnProperty.call(data, 'movies')) {
         console.error("API response is not in the expected format or movies is not an array:", data);
       }
       return [];
