@@ -13,15 +13,11 @@ async function getLatestMovies() {
     }
     const data = await res.json();
     
-    // The API sometimes returns an array directly, sometimes an object with a 'movies' property.
-    // It can also return an empty object {}.
+    // The API can return an array, an object with a 'movies' property, or an empty object.
     const moviesData = Array.isArray(data) ? data : data?.movies;
 
+    // If moviesData is not a valid array, return an empty array to prevent errors.
     if (!Array.isArray(moviesData)) {
-      // Log for debugging only if the response is not an empty object and doesn't contain a 'movies' property.
-      if (data && typeof data === 'object' && Object.keys(data).length > 0 && !Object.prototype.hasOwnProperty.call(data, 'movies')) {
-        console.error("API response is not in the expected format or movies is not an array:", data);
-      }
       return [];
     }
     
