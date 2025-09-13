@@ -1,9 +1,47 @@
-import { Film, Clapperboard, Send, Search, Star, ChevronDown, CircleUser } from "lucide-react";
+import { Film, Clapperboard, Send, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { NavMenu } from "./nav-menu";
+import type { MenuItem } from "./nav-menu";
 
-export default function Header() {
+async function getMenuData(slug: string): Promise<MenuItem[]> {
+    try {
+        const res = await fetch(`https://cf.minzutv.com/api/${slug}`, {
+            next: { revalidate: 3600 } // Revalidate every hour
+        });
+        if (!res.ok) {
+            return [];
+        }
+        const data = await res.json();
+        if (slug === 'types') {
+             return data.map((item: any) => ({
+                id: item.id,
+                name: item.name,
+                slug: item.slug
+            }));
+        }
+
+        return data.map((item: any) => ({
+            id: item._id,
+            name: item.name,
+            slug: item.slug
+        }));
+    } catch (error) {
+        console.error(`Error fetching ${slug}:`, error);
+        return [];
+    }
+}
+
+
+export default async function Header() {
+  const categories = await getMenuData("categories");
+  const countries = await getMenuData("countries");
+  const types = await getMenuData("types");
+  
+  const singleMovies = types.filter(t => t.slug.includes('phim-le'));
+  const seriesMovies = types.filter(t => t.slug.includes('phim-bo'));
+
   return (
     <header className="border-b border-border">
       <div className="container mx-auto px-4 py-3 flex justify-between items-center">
@@ -14,19 +52,11 @@ export default function Header() {
               Phim<span className="text-primary">.Live</span>
             </h1>
           </div>
-          <nav className="hidden md:flex items-center gap-4 text-sm">
-            <Button variant="ghost" className="text-neutral-300 hover:text-white">
-              Danh mục <ChevronDown className="w-4 h-4 ml-1" />
-            </Button>
-            <Button variant="ghost" className="text-neutral-300 hover:text-white">
-              Quốc gia <ChevronDown className="w-4 h-4 ml-1" />
-            </Button>
-            <Button variant="ghost" className="text-neutral-300 hover:text-white">
-              Phim lẻ <ChevronDown className="w-4 h-4 ml-1" />
-            </Button>
-             <Button variant="ghost" className="text-neutral-300 hover:text-white">
-              Phim bộ <ChevronDown className="w-4 h-4 ml-1" />
-            </Button>
+          <nav className="hidden md:flex items-center gap-1 text-sm">
+            <NavMenu title="Danh mục" items={categories} />
+            <NavMenu title="Quốc gia" items={countries} />
+            <NavMenu title="Phim lẻ" items={singleMovies} />
+            <NavMenu title="Phim bộ" items={seriesMovies} />
           </nav>
         </div>
         <div className="flex items-center gap-3">
