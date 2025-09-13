@@ -1,3 +1,76 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "movie-1",
+      "description": "Abstract sci-fi poster",
+      "imageUrl": "https://picsum.photos/seed/movie-1/500/750",
+      "imageHint": "sci-fi movie"
+    },
+    {
+      "id": "movie-2",
+      "description": "Dramatic movie poster",
+      "imageUrl": "https://picsum.photos/seed/movie-2/500/750",
+      "imageHint": "drama movie"
+    },
+    {
+      "id": "movie-3",
+      "description": "Action movie poster",
+      "imageUrl": "https://picsum.photos/seed/movie-3/500/750",
+      "imageHint": "action movie"
+    },
+    {
+      "id": "movie-4",
+      "description": "Comedy movie poster",
+      "imageUrl": "https://picsum.photos/seed/movie-4/500/750",
+      "imageHint": "comedy movie"
+    },
+    {
+      "id": "movie-5",
+      "description": "Thriller movie poster",
+      "imageUrl": "https://picsum.photos/seed/movie-5/500/750",
+      "imageHint": "thriller movie"
+    },
+    {
+      "id": "movie-6",
+      "description": "Cosmic space movie poster",
+      "imageUrl": "https://picsum.photos/seed/movie-6/500/750",
+      "imageHint": "space movie"
+    },
+    {
+      "id": "movie-7",
+      "description": "Detective noir movie poster",
+      "imageUrl": "https://picsum.photos/seed/movie-7/500/750",
+      "imageHint": "detective noir"
+    },
+    {
+      "id": "movie-8",
+      "description": "Fantasy epic movie poster",
+      "imageUrl": "https://picsum.photos/seed/movie-8/500/750",
+      "imageHint": "fantasy epic"
+    },
+    {
+      "id": "movie-9",
+      "description": "Cyberpunk city movie poster",
+      "imageUrl": "https://picsum.photos/seed/movie-9/500/750",
+      "imageHint": "cyberpunk city"
+    },
+    {
+      "id": "movie-10",
+      "description": "Romantic movie poster",
+      "imageUrl": "https://picsum.photos/seed/movie-10/500/750",
+      "imageHint": "romance movie"
+    },
+    {
+      "id": "movie-11",
+      "description": "Western movie poster",
+      "imageUrl": "https://picsum.photos/seed/movie-11/500/750",
+      "imageHint": "western movie"
+    },
+    {
+      "id": "movie-12",
+      "description": "Adventure movie poster",
+      "imageUrl": "https://picsum.photos/seed/movie-12/500/750",
+      "imageHint": "adventure movie"
+    }
+  ]
 }
