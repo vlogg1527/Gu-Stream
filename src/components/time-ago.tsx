@@ -12,9 +12,18 @@ export function TimeAgo({ dateString }: TimeAgoProps) {
 
   useEffect(() => {
     if (dateString) {
-      // Format to YYYY-MM-DDTHH:mm:ss.sssZ
-      const date = new Date(dateString);
-      setFormattedDate(format(date, "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'"));
+      try {
+        const date = new Date(dateString);
+        // Check if the date is valid before formatting
+        if (!isNaN(date.getTime())) {
+          setFormattedDate(format(date, "yyyy-MM-dd HH:mm:ss"));
+        } else {
+          setFormattedDate('Invalid Date');
+        }
+      } catch (error) {
+        console.error("Error formatting date:", error);
+        setFormattedDate('Invalid Date');
+      }
     }
   }, [dateString]);
 

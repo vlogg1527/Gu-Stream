@@ -22,9 +22,7 @@ async function getLatestMovies(): Promise<{ movies: Movie[], pagination: Paginat
     const moviesData = data?.items;
 
     if (!Array.isArray(moviesData)) {
-      if (data && Object.keys(data).length > 0) {
-        console.error("API response is not in the expected format or items is not an array:", data);
-      }
+       console.error("API response is not in the expected format or items is not an array:", data);
       return { movies: [], pagination: defaultPagination };
     }
     
@@ -38,7 +36,7 @@ async function getLatestMovies(): Promise<{ movies: Movie[], pagination: Paginat
       dataAiHint: 'movie poster',
       status: movie.seriesStatus ?? movie.qualityInfo,
       imdbId: movie.tmdbId ?? movie.imdbId, // Use tmdbId or imdbId from API
-      tvId: movie.id ? `tv-${movie.id}` : null,
+      tvId: movie.id ? `${movie.id}` : null,
       format: movie.contentType,
       nation: movie.country?.name,
       year: movie.year,
@@ -46,9 +44,9 @@ async function getLatestMovies(): Promise<{ movies: Movie[], pagination: Paginat
     }));
 
     const pagination: PaginationInfo = {
-      currentPage: data.pagination?.currentPage ?? 1,
-      totalPages: data.pagination?.totalPages ?? 1,
-      totalItems: data.pagination?.totalItems ?? movies.length,
+      currentPage: data.pagination?.page ?? 1,
+      totalPages: data.pagination?.total_pages ?? 1,
+      totalItems: data.pagination?.total_items ?? movies.length,
     };
 
     return { movies: movies as Movie[], pagination };
