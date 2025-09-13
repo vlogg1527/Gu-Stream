@@ -1,10 +1,12 @@
 import Header from "@/components/layout/header";
-import { MovieTable, type PaginationInfo } from "@/components/movie/movie-table";
 import type { Movie } from "@/lib/data";
 import { InfoCard } from "@/components/info-card";
-import { Tv, Server, Zap, Wallet, Film, Code } from "lucide-react";
+import { Film, Server, Wallet, Zap } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import Image from "next/image";
+import { Suspense } from "react";
+import { MovieTable, type PaginationInfo } from "@/components/movie/movie-table";
+import { MovieTableSkeleton } from "@/components/movie/movie-table-skeleton";
+
 
 async function getLatestMovies(page: number = 1): Promise<{ movies: Movie[], pagination: PaginationInfo }> {
   const defaultPagination: PaginationInfo = {
@@ -62,9 +64,14 @@ async function getLatestMovies(page: number = 1): Promise<{ movies: Movie[], pag
   }
 }
 
+async function LatestMovies({ currentPage }: { currentPage: number }) {
+  const { movies, pagination } = await getLatestMovies(currentPage);
+  return <MovieTable movies={movies} pagination={pagination} />;
+}
+
 export default async function Home({ searchParams }: { searchParams: { [key: string]: string | string[] | undefined } }) {
   const page = typeof searchParams.page === 'string' ? Number(searchParams.page) : 1;
-  const { movies, pagination } = await getLatestMovies(page);
+  const { pagination } = await getLatestMovies(1); // Fetch for total items initially for the info card
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -73,9 +80,9 @@ export default async function Home({ searchParams }: { searchParams: { [key: str
         <div className="grid gap-6 mb-8 md:grid-cols-2">
             <InfoCard
                 icon={<Film />}
-                iconClassName="text-accent"
+                iconClassName="text-primary"
                 title="Movie&Series"
-                titleClassName="text-accent"
+                titleClassName="text-primary"
                 heading="Huge movie library"
                 description="Continuous updates from new blockbusters to classic series"
                 className="relative overflow-hidden"
@@ -166,7 +173,9 @@ export default async function Home({ searchParams }: { searchParams: { [key: str
             </InfoCard>
         </div>
 
-        <MovieTable movies={movies} pagination={pagination} />
+        <Suspense fallback={<MovieTableSkeleton />}>
+          <LatestMovies currentPage={page} />
+        </Suspense>
       </main>
     </div>
   );
