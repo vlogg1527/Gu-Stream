@@ -3,7 +3,7 @@ import { Toaster } from "@/components/ui/toaster";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Phim.Live",
+  title: "Gu-Stream",
   description:
     "Discover your next favorite film with AI-powered recommendations.",
 };

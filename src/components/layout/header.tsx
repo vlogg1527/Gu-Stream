@@ -15,7 +15,7 @@ export default async function Header() {
           <div className="flex items-center gap-2">
             <Clapperboard className="w-8 h-8 text-primary" />
             <h1 className="text-2xl font-bold text-white">
-              Phim<span className="text-primary">.Live</span>
+              Gu<span className="text-primary">-Stream</span>
             </h1>
           </div>
           <nav className="hidden md:flex items-center gap-1 text-sm">
