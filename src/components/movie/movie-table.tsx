@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import React from "react";
-import { formatDistanceToNow } from 'date-fns';
+import { TimeAgo } from "@/components/time-ago";
 
 type MovieTableProps = {
   movies: Movie[];
@@ -81,7 +81,7 @@ export function MovieTable({ movies }: MovieTableProps) {
               <TableCell>{movie.format}</TableCell>
               <TableCell>{movie.nation}</TableCell>
               <TableCell className="text-xs text-muted-foreground">
-                {movie.modified ? formatDistanceToNow(new Date(movie.modified), { addSuffix: true }) : 'N/A'}
+                {movie.modified ? <TimeAgo dateString={movie.modified} /> : 'N/A'}
               </TableCell>
             </TableRow>
           ))}
