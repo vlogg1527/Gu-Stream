@@ -16,19 +16,15 @@ async function getMenuData(slug: string): Promise<MenuItem[]> {
         const data = await res.json();
         
         let items: any[] = [];
-        
-        if (!data) {
-            return [];
-        }
-        
+
         if (Array.isArray(data)) {
             items = data;
-        } else if (data && Array.isArray(data.items)) {
+        } else if (data && typeof data === 'object' && Array.isArray(data.items)) {
             items = data.items;
-        } else if (typeof data === 'object' && Object.keys(data).length === 0) {
+        } else if (data && typeof data === 'object' && Object.keys(data).length === 0) {
             return []; // Gracefully handle empty object
         } else {
-             console.error(`Error fetching ${slug}: Unexpected data format`, data);
+            console.error(`Error fetching ${slug}: Unexpected data format`, data);
             return [];
         }
 
