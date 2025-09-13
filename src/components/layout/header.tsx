@@ -14,7 +14,14 @@ async function getMenuData(slug: string): Promise<MenuItem[]> {
             console.error(`Error fetching ${slug}: HTTP status ${res.status}`);
             return [];
         }
-        const data = await res.json();
+        
+        let data;
+        try {
+            data = await res.json();
+        } catch (error) {
+            console.error(`Error parsing JSON for ${slug}:`, error);
+            return []; // Return empty array if JSON parsing fails
+        }
         
         let items: any[] = [];
 
