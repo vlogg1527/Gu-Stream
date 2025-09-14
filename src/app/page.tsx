@@ -71,7 +71,7 @@ async function LatestMovies({ currentPage }: { currentPage: number }) {
 
 export default async function Home({ searchParams }: { searchParams: { [key: string]: string | string[] | undefined } }) {
   const page = typeof searchParams.page === 'string' ? Number(searchParams.page) : 1;
-  const { pagination } = await getLatestMovies(page); // Fetch pagination info once for the current page
+  const { movies, pagination } = await getLatestMovies(page); 
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -174,7 +174,7 @@ export default async function Home({ searchParams }: { searchParams: { [key: str
         </div>
 
         <Suspense fallback={<MovieTableSkeleton />}>
-          <LatestMovies currentPage={page} />
+          <MovieTable movies={movies} pagination={pagination} />
         </Suspense>
       </main>
     </div>
