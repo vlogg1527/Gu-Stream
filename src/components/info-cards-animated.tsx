@@ -42,7 +42,7 @@ export const InfoCardsAnimated: React.FC<InfoCardsAnimatedProps> = ({ children }
   return (
     <motion.div
       ref={ref}
-      className="grid gap-6 mb-8 md:grid-cols-2 lg:grid-cols-4"
+      className="grid gap-6 mb-8 md:grid-cols-2 lg:grid-cols-2"
       variants={containerVariants}
       initial="hidden"
       animate={controls}
