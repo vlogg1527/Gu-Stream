@@ -39,6 +39,12 @@ const nextConfig: NextConfig = {
         hostname: 'image.minzutv.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'img.ophim1.cc',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
