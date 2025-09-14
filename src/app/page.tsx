@@ -1,3 +1,4 @@
+
 import Header from "@/components/layout/header";
 import type { Movie } from "@/lib/data";
 import { InfoCard } from "@/components/info-card";
@@ -36,27 +37,27 @@ async function getLatestMovies(page: number = 1): Promise<{ movies: Movie[], pag
     }
     
     const movies = moviesData.map((movie: any) => {
-       const posterUrl = movie.poster && typeof movie.poster === 'string' && movie.poster.startsWith('http') 
-        ? movie.poster
-        : `https://img.ophim1.cc/uploads/movies/${movie.poster || ''}`;
+       const posterUrl = (movie.posterUrl && typeof movie.posterUrl === 'string' && movie.posterUrl.startsWith('http'))
+        ? movie.posterUrl
+        : `https://img.ophim1.cc/uploads/movies/${movie.thumb_url || ''}`;
 
       return {
         id: movie.slug,
-        title: movie.name,
+        title: movie.title || movie.name || movie.slug,
         subtitle: movie.native_name,
         posterUrl: posterUrl,
-        rating: movie.imdb_rating ?? 0,
-        genres: movie.genres ? movie.genres.map((g: any) => g.name) : [],
+        rating: movie.rating ?? 0,
+        genres: movie.category ? [movie.category] : [],
         dataAiHint: 'movie poster',
-        status: movie.current_episode,
+        status: movie.seriesStatus,
         imdbId: movie.imdb_id,
         tvId: movie.id ? `${movie.id}` : null,
-        format: movie.is_movie ? 'movie' : 'series',
+        format: movie.contentType,
         nation: movie.country?.name,
         year: movie.year,
-        modified: movie.last_modified,
-        audioType: movie.audio,
-        seriesInfo: movie.total_episodes,
+        modified: movie.updated_at,
+        audioType: movie.audioType,
+        seriesInfo: movie.seriesInfo,
       }
     });
 
@@ -88,7 +89,7 @@ export default async function Home({ searchParams }: { searchParams: { [key: str
       <Header />
       <main className="flex-1 container mx-auto px-4 py-8">
         <InfoCardsAnimated>
-          <InfoCard className="relative overflow-hidden">
+          <InfoCard>
               <CardHeader className="relative h-[180px] overflow-hidden rounded-t-2xl p-6 flex flex-col justify-end">
                   <div className="absolute w-full h-full right-0 top-0 flex justify-end">
                       <div className="bg-card-data bg-cover bg-center w-[200px] h-[200px] rounded-2xl opacity-70" style={{backgroundImage: "url(\"data:image/svg+xml,%3csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M5.63223 93.5355L93.5356 5.6322L87.9033 0L0 87.9033L5.63223 93.5355Z' fill='hsl(var(--card-foreground))' fill-opacity='0.05'/%3e%3cpath d='M12.0711 100L100 12.071L87.9289 0L0 87.9289L12.0711 100Z' fill='hsl(var(--card-foreground))' fill-opacity='0.05'/%3e%3crect x='23' y='12' width='18' height='42' rx='2' fill='hsl(var(--card-foreground))' fill-opacity='0.1'/%3e%3crect x='25' y='14' width='14' height='6' rx='1' fill='hsl(var(--background))'/%3e%3crect x='25' y='22' width='14' height='2' rx='1' fill='hsl(var(--background))'/%3e%3crect x='25' y='26' width='8' height='2' rx='1' fill='hsl(var(--primary))'/%3e%3crect x='58' y='32' width='18' height='42' rx='2' fill='hsl(var(--card-foreground))' fill-opacity='0.1'/%3e%3crect x='60' y='34' width='14' height='6' rx='1' fill='hsl(var(--background))'/%3e%3crect x='60' y='42' width='14' height='2' rx='1' fill='hsl(var(--background))'/%3e%3crect x='60' y='46' width='8' height='2' rx='1' fill='hsl(var(--primary))'/%3e%3crect x='83' y='58' width='18' height='42' rx='2' fill='hsl(var(--card-foreground))' fill-opacity='0.1'/%3e%3crect x='85' y='60' width='14' height='6' rx='1' fill='hsl(var(--background))'/%3e%3crect x='85' y='68' width='14' height='2' rx='1' fill='hsl(var(--background))'/%3e%3c/svg%3e\")"}}></div>
@@ -118,7 +119,7 @@ export default async function Home({ searchParams }: { searchParams: { [key: str
               </CardContent>
           </InfoCard>
 
-          <InfoCard className="relative overflow-hidden lg:col-span-2">
+          <InfoCard>
               <CardHeader className="relative h-[180px] overflow-hidden rounded-t-2xl p-6 flex flex-col justify-end">
                   <div className="absolute w-full h-full right-0 top-0">
                       <div className="w-full h-full rounded-t-2xl opacity-70" style={{backgroundImage: "url(\"data:image/svg+xml,%3csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3e%3cg clip-path='url(%23clip0_2_2)'%3e%3cpath d='M50 100C77.6142 100 100 77.6142 100 50C100 22.3858 77.6142 0 50 0C22.3858 0 0 22.3858 0 50C0 77.6142 22.3858 100 50 100Z' fill='hsl(var(--card-foreground))' fill-opacity='0.05'/%3e%3cpath d='M50 90C72.0914 90 90 72.0914 90 50C90 27.9086 72.0914 10 50 10C27.9086 10 10 27.9086 10 50C10 72.0914 27.9086 90 50 90Z' stroke='hsl(var(--background))' stroke-width='2' stroke-miterlimit='10'/%3e%3cpath d='M30 50H70' stroke='hsl(var(--background))' stroke-width='2' stroke-miterlimit='10' stroke-linecap='round' stroke-linejoin='round'/%3e%3cpath d='M50 30V70' stroke='hsl(var(--background))' stroke-width='2' stroke-miterlimit='10' stroke-linecap='round' stroke-linejoin='round'/%3e%3cpath d='M36 30C36 33.3137 33.3137 36 30 36C26.6863 36 24 33.3137 24 30C24 26.6863 26.6863 24 30 24C33.3137 24 36 26.6863 36 30Z' fill='hsl(var(--card-foreground))' fill-opacity='0.1'/%3e%3cpath d='M82 68C82 71.3137 79.3137 74 76 74C72.6863 74 70 71.3137 70 68C70 64.6863 72.6863 62 76 62C79.3137 62 82 64.6863 82 68Z' fill='hsl(var(--card-foreground))' fill-opacity='0.1'/%3e%3c/g%3e%3c/svg%3e\")", backgroundSize: 'cover', backgroundPosition: 'center'}}></div>
@@ -153,7 +154,7 @@ export default async function Home({ searchParams }: { searchParams: { [key: str
               </CardContent>
           </InfoCard>
 
-            <InfoCard className="relative overflow-hidden lg:col-span-2">
+            <InfoCard>
               <CardHeader className="relative h-[180px] overflow-hidden rounded-t-2xl p-6 flex flex-col justify-end">
                   <div className="absolute w-full h-full right-0 top-0 flex justify-end">
                       <div className="w-[200px] h-[200px] rounded-2xl" style={{backgroundImage: "url(\"data:image/svg+xml,%3csvg height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg' class='w-full h-full text-red-500/50'%3e%3cpath d='M23.642 5.43a.4.4 0 0 1 .014.1v5.149c0 .135-.073.26-.189.326l-4.323 2.49v4.934a.38.38 0 0 1-.188.326L9.93 23.949a.3.3 0 0 1-.066.027l-.024.01a.35.35 0 0 1-.192 0q-.016-.005-.03-.012q-.031-.01-.062-.025L.533 18.755a.38.38 0 0 1-.189-.326V2.974q0-.05.014-.098c.003-.012.01-.02.014-.032a.4.4 0 0 1 .023-.058c.004-.013.015-.022.023-.033l.033-.045l.037-.027q.02-.018.041-.034H.53L5.043.05a.38.38 0 0 1 .375 0L9.93 2.647h.002q.021.015.04.033l.038.027c.013.014.02.03.033.045c.008.011.02.021.025.033q.014.029.024.058c.003.011.01.021.013.032q.014.047.014.098v9.652l3.76-2.164V5.527q0-.05.013-.098q.007-.014.013-.032l.024-.059c.007-.012.018-.02.025-.033l.033-.043q.019-.017.037-.028q.02-.017.041-.032h.001l4.513-2.598a.38.38 0 0 1 .375 0l4.513 2.598c.016.01.027.021.042.031l.036.028l.034.044c.008.012.019.021.024.033a.3.3 0 0 1 .024.06q.01.015.015.032m-.74 5.032V6.179l-1.578.908l-2.182 1.256v4.283zm-4.51 7.75v-4.287l-2.147 1.225l-6.126 3.498v4.325zM1.093 3.624v14.588l8.273 4.761v-4.325l-4.322-2.445l-.002-.003H5.04L5 16.169l-.035-.027l-.001-.002q-.018-.018-.031-.04q-.016-.016-.028-.036h-.002l-.02-.047c-.006-.016-.014-.027-.018-.043l-.008-.057q-.005-.02-.006-.041V5.789l-2.18-1.257zM5.23.81L1.47 2.974l3.76 2.164l3.758-2.164zm1.956 13.505l2.182-1.256V3.624l-1.58.91l-2.182 1.255v9.435zm11.581-10.95l-3.76 2.163l3.76 2.163l3.759-2.164zm-.376 4.978L16.21 7.087l-1.58-.907v4.283l2.182 1.256l1.58.908zm-8.65 9.654l5.514-3.148l2.756-1.572l-3.757-2.163l-4.323 2.489l-3.941 2.27z' fill='currentColor'/%3e%3c/svg%3e\")", backgroundSize: 'contain', backgroundRepeat: 'no-repeat', backgroundPosition: 'center'}}></div>
@@ -184,7 +185,7 @@ export default async function Home({ searchParams }: { searchParams: { [key: str
               </CardContent>
           </InfoCard>
 
-            <InfoCard className="relative overflow-hidden">
+            <InfoCard>
               <CardHeader className="relative h-[180px] overflow-hidden rounded-t-2xl p-6 flex flex-col justify-end">
                    <div className="absolute w-full h-full right-0 top-0 flex justify-end">
                        <div className="w-[200px] h-[200px] rounded-2xl" style={{backgroundImage: "url(\"data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='w-full h-full text-green-500/50'%3e%3cpath d='M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2z'/%3e%3cpath d='M8 14s1.5 2 4 2 4-2 4-2'/%3e%3cpath d='M9 9h.01'/%3e%3cpath d='M15 9h.01'/%3e%3c/svg%3e\")", backgroundSize: 'contain', backgroundRepeat: 'no-repeat', backgroundPosition: 'center'}}></div>
@@ -213,3 +214,5 @@ export default async function Home({ searchParams }: { searchParams: { [key: str
     </div>
   );
 }
+
+    
