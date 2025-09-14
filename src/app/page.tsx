@@ -39,7 +39,7 @@ async function getLatestMovies(page: number = 1): Promise<{ movies: Movie[], pag
       id: movie.slug,
       title: movie.title,
       subtitle: movie.origin_name,
-      posterUrl: `https://image.minzutv.com${movie.poster_url}`,
+      posterUrl: `https://image.minzutv.com${movie.poster_url || ''}`,
       rating: movie.rating ?? 0,
       genres: movie.category ? [movie.category] : [],
       dataAiHint: 'movie poster',
@@ -74,9 +74,8 @@ async function LatestMovies({ searchParams }: { searchParams: { [key: string]: s
 }
 
 export default async function Home({ searchParams }: { searchParams: { [key: string]: string | string[] | undefined } }) {
-  // We fetch page 1 info here just to display total count correctly in the info card.
-  // The actual movie list for the current page is fetched within LatestMovies component.
-  const { pagination } = await getLatestMovies(1); 
+  const page = typeof searchParams?.page === 'string' ? Number(searchParams.page) : 1;
+  const { pagination } = await getLatestMovies(page); // Fetch pagination info once for the current page
 
   return (
     <div className="flex flex-col min-h-screen">
