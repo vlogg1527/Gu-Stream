@@ -9,7 +9,7 @@ type InfoCardProps = {
 
 export function InfoCard({ children, className }: InfoCardProps) {
   return (
-    <Card className={cn("bg-card/70 backdrop-blur-sm", className)}>
+    <Card className={cn("bg-card/95 backdrop-blur-sm shadow-lg rounded-2xl flex flex-col justify-between", className)}>
       {children}
     </Card>
   );
