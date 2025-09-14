@@ -18,7 +18,7 @@ async function getLatestMovies(page: number = 1): Promise<{ movies: Movie[], pag
   };
 
   try {
-    const res = await fetch(`https://phim.ahentai.co/api/films/phim-moi?page=${page}`, {
+    const res = await fetch(`https://cf.minzutv.com/api/latest_update?page=${page}`, {
       next: { revalidate: 3600 } // Revalidate every hour
     });
 
@@ -28,7 +28,7 @@ async function getLatestMovies(page: number = 1): Promise<{ movies: Movie[], pag
     }
     const data = await res.json();
     
-    const moviesData = data.data?.items;
+    const moviesData = data.items;
 
     if (!Array.isArray(moviesData)) {
        console.error("API response is not in the expected format or items is not an array:", data);
@@ -36,34 +36,34 @@ async function getLatestMovies(page: number = 1): Promise<{ movies: Movie[], pag
     }
     
     const movies = moviesData.map((movie: any) => {
-       const posterUrl = movie.poster_url?.startsWith('http') 
-        ? movie.poster_url 
-        : `https://img.ophim1.cc/uploads/movies/${movie.thumb_url || ''}`;
+       const posterUrl = movie.poster.startsWith('http') 
+        ? movie.poster
+        : `https://image.minzutv.com${movie.poster}`;
 
       return {
         id: movie.slug,
         title: movie.name,
-        subtitle: movie.origin_name,
+        subtitle: movie.native_name,
         posterUrl: posterUrl,
-        rating: movie.tmdb?.vote_average ?? 0,
-        genres: movie.category ? movie.category.map((c: any) => c.name) : [],
+        rating: movie.imdb_rating ?? 0,
+        genres: movie.genres ? movie.genres.map((g: any) => g.name) : [],
         dataAiHint: 'movie poster',
-        status: movie.episode_current,
-        imdbId: movie.tmdb?.id,
+        status: movie.current_episode,
+        imdbId: movie.imdb_id,
         tvId: movie.id ? `${movie.id}` : null,
-        format: movie.type,
+        format: movie.is_movie ? 'movie' : 'series',
         nation: movie.country?.name,
         year: movie.year,
-        modified: movie.modified?.time,
-        audioType: movie.lang,
-        seriesInfo: movie.episode_total,
+        modified: movie.last_modified,
+        audioType: movie.audio,
+        seriesInfo: movie.total_episodes,
       }
     });
 
     const pagination: PaginationInfo = {
-      currentPage: data.data.params.pagination?.currentPage ?? 1,
-      totalPages: data.data.params.pagination?.totalPages ?? 1,
-      totalItems: data.data.params.pagination?.totalItems ?? movies.length,
+      currentPage: data.pagination.page ?? 1,
+      totalPages: data.pagination.total_pages ?? 1,
+      totalItems: data.pagination.total_items ?? movies.length,
     };
 
     return { movies: movies as Movie[], pagination };
@@ -81,7 +81,7 @@ async function LatestMovies({ searchParams }: { searchParams: { [key: string]: s
 
 export default async function Home({ searchParams }: { searchParams: { [key: string]: string | string[] | undefined } }) {
   const page = typeof searchParams?.page === 'string' ? Number(searchParams.page) : 1;
-  const { movies, pagination } = await getLatestMovies(page);
+  const { pagination } = await getLatestMovies(page); // Fetch pagination info once for the current page
 
   return (
     <div className="flex flex-col min-h-screen">
