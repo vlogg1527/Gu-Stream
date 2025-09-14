@@ -36,9 +36,9 @@ async function getLatestMovies(page: number = 1): Promise<{ movies: Movie[], pag
     }
     
     const movies = moviesData.map((movie: any) => {
-       const posterUrl = movie.poster.startsWith('http') 
+       const posterUrl = movie.poster && typeof movie.poster === 'string' && movie.poster.startsWith('http') 
         ? movie.poster
-        : `https://image.minzutv.com${movie.poster}`;
+        : `https://image.minzutv.com${movie.poster || ''}`;
 
       return {
         id: movie.slug,
